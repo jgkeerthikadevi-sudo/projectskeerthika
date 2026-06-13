@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <title>portfolio website</title>
+    
+    <style>
+        /* Base Resets */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-decoration: none;
+            border: none;
+            outline: none;
+        }
+
+        /* ADDED: Smooth scrolling behavior to the page */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: sans-serif;
+            background: rgb(241,241,242);
+            overflow-x: hidden;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 25px 10%;
+            background: rgba(0,0,0,0.9);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 25px;
+            color: white;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .logo:hover {
+            color: orangered;
+            text-shadow: 0 0 25px orangered;
+            transform: scale(1.1);
+        }
+
+        span {
+            color: orangered;
+        }
+
+        .navbar a {
+            font-size: 18px;
+            color: white;
+            font-weight: 500;
+            margin: 0 20px;
+            border-bottom: 3px solid transparent;
+            transition: 0.3s ease;
+        }
+
+        .navbar a:hover,
+        .navbar a.active {
+            color: orangered;
+            border-bottom: 3px solid orangered;
+        }
+
+        .contact {
+            padding: 10px 20px;
+            background-color: white;
+            color: black;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            font-size: 20px;
+            letter-spacing: 1px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .contact:hover {
+            background-color: orangered;
+            box-shadow: 0 0 25px orangered;
+            color: white;
+        }
+
+        .home {
+            width: 100%;
+            min-height: 100vh;
+            background: rgb(241,241,242);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4em;
+            padding: 140px 10% 60px;
+        }
+
+        /* ADDED: Scroll margin to prevent the fixed header from blocking the section title */
+        .projects {
+            scroll-margin-top: 90px; 
+            background: rgb(241,241,242);
+            padding: 6% 10%;
+        }
+
+        .home-content {
+            max-width: 600px;
+        }
+
+        .home-content h3 {
+            font-size: 40px;
+        }
+
+        .home-content h1 {
+            font-size: 55px;
+            line-height: 1.2;
+        }
+
+        .home-content p {
+            font-size: 18px;
+            margin: 25px 0 30px;
+        }
+
+        .btn-box {
+            display: flex;
+            gap: 2em;
+        }
+
+        .btn-1 {
+            padding: 15px 28px;
+            background-color: black;
+            color: white;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            font-size: 20px;
+            letter-spacing: 1px;
+            font-weight: 600;
+            transition: 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-1:hover {
+            background-color: white;
+            color: black;
+            border: 2px solid black;
+        }
+
+        .btn-2 {
+            padding: 15px 28px;
+            background-color: orangered;
+            color: white;
+            border: 2px solid black;
+            border-radius: 8px;
+            font-size: 18px;
+            letter-spacing: 1px;
+            font-weight: 600;
+            transition: 0.3s ease;
+            cursor: pointer;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-2:hover {
+            background-color: white;
+            color: orangered;
+        }
+
+        .img-box img {
+            border-radius: 50%;
+            width: 450px;
+            height: 450px;
+            object-fit: cover;
+        }
+
+        .about {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 8% 10%;
+            gap: 6em;
+            background: black;
+        }
+
+        .about-img img {
+            width: 400px;
+            height: 400px;
+            object-fit: cover;
+            box-shadow: 0 0 25px orangered;
+            border-radius: 50%;
+        }
+
+        .about-content {
+            max-width: 600px;
+        }
+
+        .about-content h2 {
+            text-align: left;
+            color: white;
+            font-size: 42px;
+        }
+
+        .about-content h3 {
+            font-size: 48px;
+            color: white;
+            margin-top: 10px;
+        }
+
+        .about-content p {
+            color: white;
+            font-size: 18px;
+            margin: 1.5em 0 2em;
+            line-height: 1.6;
+        }
+
+        .projects h2 {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 2em;
+            color: black;
+            text-transform: capitalize;
+        }
+
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .project-box {
+            position: relative;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: flex;
+            height: 300px;
+            background-color: #000;
+        }
+
+        .project-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s ease;
+            opacity: 0.85;
+        }
+
+        .project-box:hover img {
+            transform: scale(1.1);
+            opacity: 0.4;
+        }
+
+        .project-layer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.2), orangered);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 2rem;
+            transform: translateY(100%);
+            transition: 0.5s ease;
+        }
+
+        .project-box:hover .project-layer {
+            transform: translateY(0);
+        }
+
+        .project-layer h4 {
+            font-size: 24px;
+            color: white;
+            font-weight: 700;
+        }
+
+        .project-layer p {
+            font-size: 14px;
+            color: white;
+            margin: 0.5rem 0 1rem;
+            line-height: 1.4;
+        }
+
+        .project-layer .tech-stack {
+            font-weight: 600;
+            font-size: 13px;
+            color: #fff;
+            margin-bottom: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .project-layer a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 45px;
+            height: 45px;
+            background: white;
+            border-radius: 50%;
+            color: black;
+            transition: 0.3s ease;
+        }
+
+        .project-layer a:hover {
+            background: black;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .contact-form {
+            padding: 60px 10%;
+            background: white;
+        }
+
+        .contact-form h2 {
+            text-align: center;
+            margin-bottom: 1.5em;
+            font-size: 40px;
+            text-transform: capitalize;
+        }
+
+        .contact-form form {
+            max-width: 40em;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-form form .input-box {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .contact-form form .input-box input {
+            width: 48%;
+            padding: 1.2em;
+            font-size: 16px;
+            color: black;
+            background: rgb(241,241,242);
+            border-radius: .8rem;
+            margin: 0.5rem 0;
+        }
+
+        @media (max-width: 600px) {
+            .contact-form form .input-box input {
+                width: 100%;
+            }
+            .home {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            .img-box img, .about-img img {
+                width: 300px;
+                height: 300px;
+            }
+            .about {
+                flex-direction: column;
+            }
+        }
+
+        .contact-form form textarea {
+            width: 100%;
+            padding: 1.2em;
+            font-size: 16px;
+            color: black;
+            background: rgb(241,241,242);
+            border-radius: .8rem;
+            margin: 1rem 0;
+            resize: none;
+        }
+
+        .contact-form form .btn-1 {
+            margin-top: 1rem;
+            width: 100%;
+        }
+
+        .footer {
+            width: 100%;
+            padding: 40px 0;
+            background-color: black;
+        }
+
+        .footer .social {
+            text-align: center;
+            padding-bottom: 25px;
+            color: white;
+        }
+
+        .footer .social a {
+            font-size: 24px;
+            color: white;
+            border: 2px solid orangered;
+            width: 40px;
+            height: 40px;
+            line-height: 36px;
+            display: inline-block;
+            text-align: center;
+            border-radius: 50%;
+            margin: 0 8px;
+            box-shadow: inset 0 0 10px orangered, 0 0 10px orangered;
+            transition: 0.3s ease;
+        }
+
+        .footer .social a:hover {
+            transform: scale(1.2) translateY(-5px);
+            color: orangered;
+            background: white;
+        }
+
+        .footer ul {
+            margin-top: 0;
+            padding: 0;
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 0;
+            text-align: center;
+        }
+
+        .footer ul li {
+            display: inline-block;
+            padding: 0 15px;
+        }
+
+        .footer ul li a {
+            color: white;
+            border-bottom: 3px solid transparent;
+            transition: 0.3s ease;
+        }
+
+        .footer ul li a:hover {
+            border-bottom: 3px solid orangered;
+        }
+
+        .footer .copyright {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 14px;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo"><span>KEERTHIKA</span></div>
+        <nav class="navbar">
+            <a href="#" class="active">Portfolio</a>
+            <a href="#">Services</a>
+            <a href="#">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#">Education</a>
+        </nav>
+        <a href="#" class="contact">Contact Me</a>
+    </header>
+
+    <section class="home">
+        <div class="home-content">
+            <h3>Hi,</h3>
+            <h1>I'm <span>KEERTHIKA</span>, a Frontend Developer</h1>
+            <p>I have experience in web designing for the past over 3 years.</p>
+            <div class="btn-box">
+                <button class="btn-1">Hire Me</button>
+                <button class="btn-2">Experience</button>
+            </div>
+        </div>
+        <div class="img-box">
+            <img src="images/frontend.jpg" alt="Frontend Artwork">
+        </div>
+    </section>
+
+    <section class="about">
+        <div class="about-img">
+            <img src="images/aboutme.jpg" alt="About Me Image">
+        </div>
+        <div class="about-content">
+            <h2 class="heading">About <span>Me</span></h2>
+            <h3>Frontend <span>Developer</span></h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolore sed in dolor ullam vitae, placeat error temporibus architecto officiis provident?</p>
+            <a href="#" class="btn-2">Experience</a>
+        </div>
+    </section>
+
+    
+    <section class="projects" id="projects">
+        <h2>My <span>Projects</span></h2>
+        <div class="projects-container">
+            
+            <!-- Project 1 (Link Added Here) -->
+            <div class="project-box">
+                <img src="images/red.jpg" alt="E-Commerce Platform">
+                <div class="project-layer">
+                    <h4>E-Commerce Platform</h4>
+                    <p>Developed a Redstore E-commerce Website Platform</p>
+                    <div class="tech-stack">Visual studio code HTML & CSS</div>
+                    <a href="https://jgkeerthikadevi-sudo.github.io/keerthikaportfolio/newproject.html" target="_blank"><i class="fa fa-external-link"></i></a>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-box">
+                <img src="images/portfolio.jpg" alt="Portfolio Website">
+                <div class="project-layer">
+                    <h4>Portfolio Website</h4>
+                    <p>created and updated projects of keerthika.</p>
+                    <div class="tech-stack">Visual Studio Code HTML & CSS</div>
+                    <a href="https://jgkeerthikadevi-sudo.github.io/keerthikaportfolio/newproject.html" target="_blank"><i class="fa fa-external-link"></i></a>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-box">
+                <img src="images/whatsapp.jpg" alt="Social Media App">
+                <div class="project-layer">
+                    <h4>Social Media App</h4>
+                    <p>Designed and built a WhatsApp Social Media App</p>
+                    <div class="tech-stack">WhatsApp Using Wireframe</div>
+                    <a href="https://www.figma.com/proto/nOclQQmdwrF2ELuKc3Hylp/whatsappwireframe?page-id=0%3A1&node-id=14-2&p=f&viewport=84%2C177%2C0.5&t=vO8ypzG5Sdj75tVT-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=23%3A213" target="_blank"><i class="fa fa-external-link"></i></a>
+                </div>
+            </div>
+
+            <!-- Project 4 -->
+            <div class="project-box">
+                <img src="images/rivo website.png" alt="Portfolio Website Template">
+                <div class="project-layer">
+                    <h4>Rivo Website</h4>
+                    <p>Designed a Rivo E-Commerce Website Using Figma Tool.</p>
+                    <div class="tech-stack">Figma</div>
+                    <a href="https://www.figma.com/proto/gWVYxY6FjD9YEB4zUMTxRF/rivo-website?page-id=0%3A1&node-id=1-468&viewport=286%2C109%2C0.09&t=OBpLu1scXwgTvoZ3-1&scaling=contain&content-scaling=fixed" target="_blank"><i class="fa fa-external-link"></i></a>
+                </div>
+            </div>
+
+            <!-- Project 5 -->
+            <div class="project-box">
+                <img src="images/burger.jpg" alt="Task Management Tool">
+                <div class="project-layer">
+                    <h4>Food Burger App</h4>
+                    <p>Designed and Developed Food Burger ordering Mobile App. </p>
+                    <div class="tech-stack">Adobe XD</div>
+                    <a href="#" target="_blank"><i class="fa fa-external-link"></i></a>
+                </div>
+            </div>
+
+            <!-- Project 6 -->
+            <div class="project-box">
+                <img src="images/partyplanner.jpg" alt="AI Image Generator Tool">
+                <div class="project-layer">
+                    <h4>Party Planner</h4>
+                    <p>Designed and developed Party Planner Website using wordpress.</p>
+                    <div class="tech-stack">Wordpress</div>
+                    <a href="https://jgkeerthikadevi-sudo.github.io/keerthikaportfolio/newproject.html" target="_blank"><i class="fa fa-external-link"></i></a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="contact-form">
+        <h2>Contact <span>Me</span></h2>
+        <form action="#">
+            <div class="input-box">
+                <input type="text" placeholder="Full name" required>
+                <input type="email" placeholder="Email" required>
+            </div>
+            <div class="input-box">
+                <input type="number" placeholder="Phone number">
+                <input type="text" placeholder="Subject">
+            </div>
+            <textarea name="message" cols="30" rows="10" placeholder="Enter your message" required></textarea>
+            <input type="submit" value="Send Message" class="btn-1">
+        </form>
+    </section>
+
+    <footer class="footer">
+        <div class="social">
+            <a href="#"><i class="fa fa-instagram"></i></a>
+            <a href="#"><i class="fa fa-linkedin"></i></a>
+            <a href="#"><i class="fa fa-twitter"></i></a>
+        </div>
+        <ul class="list">
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Service</a></li>
+            <li><a href="#">About Me</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+        </ul>
+        <p class="copyright">2026 Keerthika | All rights Reserved</p>
+    </footer>
+
+</body>
+</html>
